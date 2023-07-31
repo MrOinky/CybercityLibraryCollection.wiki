@@ -69,7 +69,7 @@ The `traffic_switch` event is the event that provides control to the traffic car
 ![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/a31d69b3-25de-4ff2-b8ab-4cca76ddad0d)
 > (An example of a `traffic_switch` event placed in a map, inside the map editor Tiled.)
 
-## Custom Properties:
+### Custom Properties:
 * `group` (integer) - The group this switch is part of (and will control), defaulting to `0`
 * `type` (integer) - A value that is used to determine the switch behaviour. `0` is used for standard car-stopping, `1` is used for car walk-mode, functionality for more types can be added through custom callbacks by accessing the `type` variable through them. Defaults to `0`
 * `default_time` (number) - The number of seconds that the switch effect will last, defaulting to `5`
