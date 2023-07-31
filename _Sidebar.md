@@ -3,10 +3,10 @@
 * [Introduction](https://github.com/MrOinky/CybercityLibraryCollection/wiki#welcome-to-the-cybercity-library-collection-wiki)
 * [Table of Contents](https://github.com/MrOinky/CybercityLibraryCollection/wiki#table-of-contents)
 
-## City Signs Library
-* Overview
-* Using the `city_screen` event
-* Using the `bg_sign` event
+## [City Signs Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library)
+* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library#overview)
+* [Using the `city_screen` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library#using-the-city_screen-event)
+* [Using the `bg_sign` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library#using-the-bg_sign-event)
 
 ## City Dogcones Library
 * Overview
