@@ -22,8 +22,8 @@ end
 
 ### Custom Properties:
 The following properties can be added to `city_screen` objects in Tiled:
-- `sprite`: The name of the sprite for the screen to use, defaulting to `nil`, which will select a random sprite. Sprite paths start at `world/events/screen`.
-- `sprite_speed`: The duration, in seconds, between frames of the sprite, defaulting to `1/2`.
+- `sprite` (string) - The name of the sprite for the screen to use, defaulting to `nil`, which will select a random sprite. Sprite paths start at `world/events/screen`.
+- `sprite_speed` (number) - The duration, in seconds, between frames of the sprite, defaulting to `1/2`.
 
 ## Using the `bg_sign` event
 The `bg_sign` event can be placed inside of maps by naming an object `bg_sign`. The `bg_sign` event should always be placed in the world as a rectangle that has a width and height that are multiples of 80 (80 pixels width/height = 2 tiles width/height).
@@ -31,4 +31,4 @@ The `bg_sign` event can be placed inside of maps by naming an object `bg_sign`. 
 
 ### Custom Properties:
 The following properties can be added to `bg_sign` objects in Tiled:
-- `sprite`: The name of the sprite for the sign to use, defaulting to `dog`. Sprite paths start at `world/events/bg_sign/`, and the prefix `cityad_` is expected in the sprite filename i.e. if the sprite property is set as `"dog"`, Kristal will look for the sprite at `world/events/bg_sign/cityad_dog.png`.
+- `sprite` (string) - The name of the sprite for the sign to use, defaulting to `dog`. Sprite paths start at `world/events/bg_sign/`, and the prefix `cityad_` is expected in the sprite filename i.e. if the sprite property is set as `"dog"`, Kristal will look for the sprite at `world/events/bg_sign/cityad_dog.png`.
