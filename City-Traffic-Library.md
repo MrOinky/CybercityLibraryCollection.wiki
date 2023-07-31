@@ -1,0 +1,33 @@
+# City Traffic Library
+## Overview
+The City Traffic (`city_traffic`) library provides a faithful recreation of the traffic that must be crossed in the Cyber City in DELTARUNE. In addition to the recreated functionality, the library is designed so as to allow for a lot of extra free-form user customisation in the form of mod/library callback functions. There are a lot of moving parts to setting up a fully-fledged traffic event, but the end product should look something like this in a map editor:
+
+![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/ec615c73-a1d0-475e-9b56-dc6b0c57961a)
+> (An example of a fully set up traffic event for the library, viewed inside the Tiled map editor.)
+
+This page will cover each of the component events of a traffic area, how they are used, and also the means provided to customise them.
+
+To start, this is a description of how the traffic system works as a whole, which is based on the way it works in DELTARUNE:
+> Traffic cars are spawned by generator objects, which spawn cars on given intervals, and they may skip over generating a car per a given amount of generations. There are then the traffic switch objects which are responsible for controlling generators, as well as the swinging traffic lights that are found on the roads. Not all switches behave the same - as such there is a variable that specifies what type a switch is, and hence what its behavious should be (i.e. whether it will stop cars, or send them into walking mode). When there are multiple roads to cross in a single room, these objects are assigned group variables which are a single number that, when equal to each other, make an object affect another, so a traffic switch in group 0 will affect generators (and the cars they create) who also have their group set to 0. Additionally, there are two different regions which are integral to traffic areas, the traffic area, which covers the entirety of the road, and markers before all entrances to the road that are used to determine where the player entered from to therefore send them back when they collide with a car on the road.
+
+With this out of the way, here is a look into each of the objects, in-detail:
+
+## Using the `traffic_car_generator` event
+The `traffic_car_generator` event is responsible for creating cars on the roads. The object can be a point or a rectangle, though a rectangle is recommended as it is easier to visualise positioning that way. In terms of this, an 80x40 pixel rectangle is best, like the ones seen below:
+
+![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/2d5d0f37-d484-49e2-ab3e-b581b2689838)
+> (An example of three `traffic_car_generator` events placed as 80 pixel wide and 40 pixel tall rectangles inside of the map editor Tiled)
+
+Regardless of shape, the top left of each car will be at the top left of the generator when created. As for DELTARUNE accurate positioning, there are no concrete rules as road sizes and shapes vary, but in the example provided above (8 tile width, 3 lanes), the centre generator is aligned with the road centre, and the left/right generators are each 8 pixels away from the road edge, creating a spacing between the leftmost part of each generator of 112 pixels.
+
+### Custom Properties:
+The `traffic_car_generator` has the following properties available:
+* `gen_rate` (integer) - The interval at which cars are spawned (in frames, at 30fps), defaults to `30`
+* `gen_speed` (integer) - The speed at which cars spawned will move (in pixels per frame, at 30fps), defaults to `20`
+* `skip_every` (integer) - The interval at which car creation will be skipped, or 0 to never skip, defaulting to `0`
+* `prepopulate` (boolean) - If true, cars will be generated on-road when entering the room, defaulting to `true`
+* `walking` (boolean) - Whether cars spawned by the generator are walking, defaulting to `false`
+* `always_walking` (boolean) - Whether cars spawned by this generator will always be walking, defaulting to `false`
+* `car_sprite` (string) - The sprite to use for cars, starting at `world/events/traffic`. Provided in the library are `traffic_car`, `traffic_car_blue`, and `traffic_car_yellow`. Defaults to `traffic_car`
+> Note: Sprite dimensions not equal to the traffic car are not tested nor are they recommended.
+* `group` (integer) - The group which this generator is part of.
