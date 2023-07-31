@@ -10,7 +10,7 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 
 ***
 
-## Table of Contents
+# Table of Contents
 ### City Signs Library 
 * Overview
 * Using the `city_screen` event
