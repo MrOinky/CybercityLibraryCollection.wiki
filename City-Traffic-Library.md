@@ -10,7 +10,19 @@ This page will cover each of the component events of a traffic area, how they ar
 To start, this is a description of how the traffic system works as a whole, which is based on the way it works in DELTARUNE:
 > Traffic cars are spawned by generator objects, which spawn cars on given intervals, and they may skip over generating a car per a given amount of generations. There are then the traffic switch objects which are responsible for controlling generators, as well as the swinging traffic lights that are found on the roads. Not all switches behave the same - as such there is a variable that specifies what type a switch is, and hence what its behavious should be (i.e. whether it will stop cars, or send them into walking mode). When there are multiple roads to cross in a single room, these objects are assigned group variables which are a single number that, when equal to each other, make an object affect another, so a traffic switch in group 0 will affect generators (and the cars they create) who also have their group set to 0. Additionally, there are two different regions which are integral to traffic areas, the traffic area, which covers the entirety of the road, and markers before all entrances to the road that are used to determine where the player entered from to therefore send them back when they collide with a car on the road.
 
-With this out of the way, here is a look into each of the objects, in-detail:
+Another important detail of this library is its usage of mod and library function calls to provide a means of extensibly customising and adding to this library without needing to modify it. The various event objects in this library make calls to `Kristal.callEvent(f, ...)`, passing in themselves and other relevant information, allowing for flexible custom code modifications to behaviour. Callbacks (the functions called by `Kristal.callEvent()`) are defined inside of `mod.lua`, or for any libraries, `lib.lua`, and will look something like this:
+```lua
+function Mod:onTrafficSwitchInit(switch)
+    -- Custom code goes here
+end
+```
+Some callbacks are responsible for returning values - a general, but not blanket rule is that any callback function that begins `before` can return `true` to override the normal behaviour of an object, for example, if a callback `Mod:beforeTrafficCarDraw()` returns `true`, the normal draw code for the car will not be run.
+
+Assume the `before` rule to be true on callbacks below unless otherwise specified.
+
+Additionally, all references to `obj` in the callbacks below refer to the object which called the callback.
+
+With these details out of the way, here is a look into each of the objects, in-detail:
 
 ## Using the `traffic_car_generator` event
 The `traffic_car_generator` event is responsible for creating cars on the roads. The object can be a point or a rectangle, though a rectangle is recommended as it is easier to visualise positioning that way. In terms of this, an 80x40 pixel rectangle is best, like the ones seen below:
@@ -31,3 +43,10 @@ The `traffic_car_generator` has the following properties available:
 * `car_sprite` (string) - The sprite to use for cars, starting at `world/events/traffic`. Provided in the library are `traffic_car`, `traffic_car_blue`, and `traffic_car_yellow`. Defaults to `traffic_car`
 > Note: Sprite dimensions not equal to the traffic car are not tested nor are they recommended.
 * `group` (integer) - The group which this generator is part of.
+
+### Callback Functions:
+* `onTrafficCarGeneratorInit(obj)` - Called when this object initializes
+* `beforeTrafficCarGeneratorUpdate(obj)` - Called before the object updates
+* `onTrafficCarGeneratorUpdate(obj)` - Called after the object has updated
+* `beforeTrafficCarGeneratorMakeCar(obj)` - Called before the object generates a car
+* `onTrafficCarGeneratorMakeCar(obj, car: traffic_car)` - Called when the object generates a car. `car` - The `traffic_car` that was generated.
