@@ -8,25 +8,23 @@ _(These libraries can be used individually and do not have any dependencies on e
 
 These libraries attempt to be as faithful to their DELTARUNE equivalents as possible in how they look and function, issues can be left on this repository for any inaccuracies between any of these libraries and their DELTARUNE counterparts.
 
-_(This wiki is currently under construction, so some pages may not exist or be finished yet.)_
-
-
 ***
 
+## Table of Contents
+### City Signs Library 
+* Overview
+* Using the `city_screen` event
+* Using the `bg_sign` event
+### City Dogcones Library
+* Overview
+* Using the `dogconegroup` event
+### City Traffic Library
+* Overview
+* Using the `traffic_car_generator` event
+* Using the `traffic_switch` event
+* Using the `trafficarea` event
+* Using the `traffic_marker` event
+* Using the `traffic_light` event
+* Library Customisation
 
-> ## Table of Contents
-> * City Signs Library 
-> * * Overview
-> * * Using the `city_screen` event
-> * * Using the `bg_sign` event
-> * City Dogcones Library
-> * * Overview
-> * * Using the `dogconegroup` event
-> * City Traffic Library
-> * * Overview
-> * * Using the `traffic_car_generator` event
-> * * Using the `traffic_switch` event
-> * * Using the `trafficarea` event
-> * * Using the `traffic_marker` event
-> * * Using the `traffic_light` event
-> * * Library Customisation
+_(This wiki is currently under construction, so some pages may not exist or be finished yet.)_
