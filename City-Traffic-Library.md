@@ -50,3 +50,5 @@ The `traffic_car_generator` has the following properties available:
 * `onTrafficCarGeneratorUpdate(obj)` - Called after the object has updated
 * `beforeTrafficCarGeneratorMakeCar(obj)` - Called before the object generates a car
 * `onTrafficCarGeneratorMakeCar(obj, car: traffic_car)` - Called when the object generates a car. `car` - The `traffic_car` that was generated.
+
+## Customising the `traffic_car` event
