@@ -53,3 +53,12 @@ The `traffic_car_generator` has the following properties available:
 * `onTrafficCarGeneratorMakeCar(obj, car: traffic_car)` - Called when the object generates a car. `car` - The `traffic_car` that was generated.
 
 ## Customising the `traffic_car` event
+The `traffic_car` event is not involved in setting up traffic regions directly as it is created through generators and as such is not to be placed on the map directly, however it still has a number of important callbacks that may be used.
+
+### Callback Functions:
+* `onTrafficCarInit(obj)` - Called when this object initializes
+* `beforeTrafficCarUpdate(obj)` - Called before this object updates
+* `onTrafficCarUpdate(obj)` - Called when this object has updated
+* `onTrafficCollision(obj)` - Called when the player collides with this object. **This function may return `true` to stop normal collision behaviour.**
+* `beforeTrafficCarDraw(obj)` - Called before this object draws itself.
+* `onTrafficCarDraw(obj)` - Called when this object has drawn itself.
