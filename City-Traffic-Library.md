@@ -43,7 +43,7 @@ The `traffic_car_generator` has the following properties available:
 * `always_walking` (boolean) - Whether cars spawned by this generator will always be walking, defaulting to `false`
 * `car_sprite` (string) - The sprite to use for cars, starting at `world/events/traffic`. Provided in the library are `traffic_car`, `traffic_car_blue`, and `traffic_car_yellow`. Defaults to `traffic_car`
 > Note: Sprite dimensions not equal to the traffic car are not tested nor are they recommended.
-* `group` (integer) - The group which this generator is part of.
+* `group` (integer) - The group which this generator is part of. Defaults to `0`
 
 ### Callback Functions:
 * `onTrafficCarGeneratorInit(obj)` - Called when this object initializes
@@ -62,3 +62,15 @@ The `traffic_car` event is not involved in setting up traffic regions directly a
 * `onTrafficCollision(obj)` - Called when the player collides with this object. **This function may return `true` to stop normal collision behaviour.**
 * `beforeTrafficCarDraw(obj)` - Called before this object draws itself.
 * `onTrafficCarDraw(obj)` - Called when this object has drawn itself.
+
+## Using the `traffic_switch` event
+The `traffic_switch` event is the event that provides control to the traffic cars on the road. It can be placed as a point or rectangle, with its topleft being at the topleft of the object. However, for the convenience of placement, using a rectangle is better - the exact dimensions of 40x102 match up to the actual size of the switch, and will make it better to position. Additionally, the switches in DELTARUNE do not have their bases aligned directly with tile and rather are a few (about 2) pixels above the tile. The traffic switch inside of tiled will end up looking something like this:
+
+![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/a31d69b3-25de-4ff2-b8ab-4cca76ddad0d)
+> (An example of a `traffic_switch` event placed in a map, inside the map editor Tiled.)
+
+## Custom Properties:
+* `group` (integer) - The group this switch is part of (and will control), defaulting to `0`
+* `type` (integer) - A value that is used to determine the switch behaviour. `0` is used for standard car-stopping, `1` is used for car walk-mode, functionality for more types can be added through custom callbacks by accessing the `type` variable through them. Defaults to `0`
+* `default_time` (number) - The number of seconds that the switch effect will last, defaulting to `5`
+> Note: values above 9 will only display as 9 on the switch number display
