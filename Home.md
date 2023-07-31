@@ -18,9 +18,10 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 ### [City Dogcones Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Dogcones-Library)
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Dogcones-Library#overview)
 * [Using the `dogconegroup` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Dogcones-Library#using-the-dogconegroup-event)
-### City Traffic Library
-* Overview
-* Using the `traffic_car_generator` event
+### [City Traffic Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library)
+* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#overview)
+* [Using the `traffic_car_generator` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_car_generator-event)
+* [Customising the `traffic_car` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#customising-the-traffic_car-event)
 * Using the `traffic_switch` event
 * Using the `trafficarea` event
 * Using the `traffic_marker` event
