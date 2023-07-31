@@ -1,0 +1,32 @@
+# Welcome to the Cybercity Library Collection Wiki!
+Here you can find all the relevant information about each library included in this collection including usage guides and other helpful tidbits of information that will come in handy when using them. This collection provides three libraries available for use:
+- `city_signs`: A library that recreates the flickering neon "screen" advertisements across the cyber city, and the flashing warning-type signs.
+- `city_dogcones`: A library that recreates the dogcones that appear at the start of the cyber city.
+- `city_traffic`: A library that recreates the traffic that the player must cross in the cyber city, with a lot of extra functionality added for custom modifications!
+
+_(These libraries can be used individually and do not have any dependencies on each other for their functions.)_
+
+These libraries attempt to be as faithful to their DELTARUNE equivalents as possible in how they look and function, issues can be left on this repository for any inaccuracies between any of these libraries and their DELTARUNE counterparts.
+
+_(This wiki is currently under construction, so some pages may not exist or be finished yet.)_
+
+
+***
+
+
+> ## Table of Contents
+> * City Signs Library 
+> * * Overview
+> * * Using the `city_screen` event
+> * * Using the `bg_sign` event
+> * City Dogcones Library
+> * * Overview
+> * * Using the `dogconegroup` event
+> * City Traffic Library
+> * * Overview
+> * * Using the `traffic_car_generator` event
+> * * Using the `traffic_switch` event
+> * * Using the `trafficarea` event
+> * * Using the `traffic_marker` event
+> * * Using the `traffic_light` event
+> * * Library Customisation
