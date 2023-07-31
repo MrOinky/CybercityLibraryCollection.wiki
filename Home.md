@@ -15,9 +15,9 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library#overview)
 * [Using the `city_screen` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library#using-the-city_screen-event)
 * [Using the `bg_sign` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Signs-Library#using-the-bg_sign-event)
-### City Dogcones Library
-* Overview
-* Using the `dogconegroup` event
+### [City Dogcones Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Dogcones-Library)
+* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Dogcones-Library#overview)
+* [Using the `dogconegroup` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Dogcones-Library#using-the-dogconegroup-event)
 ### City Traffic Library
 * Overview
 * Using the `traffic_car_generator` event
