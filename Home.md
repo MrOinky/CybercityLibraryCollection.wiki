@@ -22,10 +22,8 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#overview)
 * [Using the `traffic_car_generator` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_car_generator-event)
 * [Customising the `traffic_car` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#customising-the-traffic_car-event)
-* Using the `traffic_switch` event
-* Using the `trafficarea` event
-* Using the `traffic_marker` event
-* Using the `traffic_light` event
-* Library Customisation
-
-_(This wiki is currently under construction, so some pages may not exist or be finished yet.)_
+* [Using the `traffic_switch` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_switch-event)
+* [Using the `trafficarea` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-trafficarea-event)
+* [Using the `traffic_marker` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_marker-event)
+* [Using the `traffic_light` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_light-event)
+* [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_light-event)
