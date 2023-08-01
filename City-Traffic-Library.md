@@ -114,3 +114,29 @@ When the player steps on any part of the trafficarea, the library will trigger d
 
 ### Extra Notes:
 Even though the trafficarea defines only one custom property, it is possible to define extra custom ones i.e. for a custom party member with a different effect on the road as all custom properties defined will be stored in the `obj.properties` table for the traffic area, which can then be accessed within its callbacks.
+
+## Using the `traffic_marker` event
+The `traffic_marker` event (Important: this is an **event** object that is on the **objects** layer, even though it has "marker" in its name.) is used to track player movement and determine where to return them to when they get struck by a traffic car. The event should always be placed on every entrance to the road as a rectangle object, like so:
+
+![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/5e3b5246-ea07-42e4-83a4-a6e197d52588)
+> (An example of a traffic region set up in a map, with a `traffic_marker` object on the left and right entrances to the road, in the map editor Tiled.)
+
+The player's most recently stepped on marker is what will be used to determine where they are sent back to. By default, 10 pixels above the bottom-middle of the marker is the position used, however custom properties can be set to modify this position.
+
+### Custom Properties:
+* `marker` (string) - The name of a position marker that marks the point the player will be sent to.
+* `target_x` (number) - The x-value that the player will be sent to.
+* `target_y` (number) - The y-value that the player will be sent to.
+> Priority order: `marker` -> `target_x` and/or `target_y` -> object default position
+
+## Using the `traffic_light` event
+The `traffic_light` event is the normal swinging traffic light found over road crossings. The event can be placed as either a point or a rectangle, though a rectangle of size 40 pixels by 80 pixels may help with visualising placement. The lights should be on an object layer ABOVE other objects, and should be offset 18 pixels into a tile on the y-axis (x-axis positioning varies across DELTARUNE). Note that the bar they hang on is part of the standard city tileset. When placed they should end up something like below when:
+
+![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/f2ee0605-9966-4696-b382-57f255f268d7)
+> (An example of three `traffic_light` objects placed into a map, viewed in Tiled. They do not lie directly on the tile grid, and their boxes are a different shade indicating they are on a different object layer.)
+
+## Library Configuration
+The City Traffic Library also provides some extra configuration options that can be changed inside of a mod's `mod.json`:
+* `doNoelleScaredInTraffic` (boolean) - Whether Noelle should attach to the player in fear when crossing traffic, defaulting to `true`
+* `fixPlayerSpinning` (boolean) - Whether to restore a piece of seemingly broken DELTARUNE functionality where the player should spin when hit by a car, based on code present in `obj_traffic_car` in DELTARUNE.
+
