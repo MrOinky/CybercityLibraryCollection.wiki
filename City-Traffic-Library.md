@@ -74,3 +74,25 @@ The `traffic_switch` event is the event that provides control to the traffic car
 * `type` (integer) - A value that is used to determine the switch behaviour. `0` is used for standard car-stopping, `1` is used for car walk-mode, functionality for more types can be added through custom callbacks by accessing the `type` variable through them. Defaults to `0`
 * `default_time` (number) - The number of seconds that the switch effect will last, defaulting to `5`
 > Note: values above 9 will only display as 9 on the switch number display
+
+### Callback Functions:
+* `onTrafficSwitchInit(obj)` - Called when this object initializes
+* `beforeTrafficSwitchUpdate(obj)` - Called before this object updates
+* `onTrafficSwitchUpdate(obj)` - Called when this object has updated
+* `beforeTrafficSwitchDeactivate(obj, reason)` - Called before the traffic switch de-activates. `reason` (string) - why the switch de-activated (can be `fromOther`, `fromInteract`, or `timerExpire`)
+* `onTrafficSwitchDeactivate(obj, reason)` - Called when the traffic switch de-activates. (`reason` will be in the same form as above)
+* `beforeTrafficSwitchInteract(obj)` - Called before interact code is run on this object
+* `onTrafficSwitchInteract(obj)` - Called when interact code is run on this object
+* `beforeTrafficSwitchDraw(obj)` - Called before this object is drawn
+* `onTrafficSwitchDraw(obj)` - Called when this object has been drawn
+* `getTrafficSwitchColor(obj, color) - Should return the color the display of the traffic switch should be. `color` - The current color that will be used for drawing. Returns a value in the form of a string equating to a table in `COLORS` or an `rgb`/`rgba` color value table
+* `getTrafficSwitchSymbol(obj)` - Returns the sprite index to use for the traffic switch's lower display. Defaults to the type value + 1. (New sprites can be added in `world/events/traffic`, followed by naming a sprite `trafficswitch_symbol_index`, replacing `index` with a number (values `1` through `3` are taken by the library)
+
+### Extra Notes:
+Using custom callbacks, it is possible to change the object behaviours by modifying certain variables. The following is a list of potentially important variables for use in custom callbacks on the traffic switch event:
+* `obj.group` (integer) - The group the switch is in
+* `obj.type` (integer) - The type of switch this is (`0` - default start/stop, `1` - walk mode), reference this across custom code to create new types of switch.
+* `obj._active` (boolean) - Whether the switch is currently active (i.e. it's effects are working and timer is counting down)
+* `obj.numberdisplay` (boolean) - Whether the timer number should be visible. When set to false on init, the number text is not created.
+* `obj.timer` (number) - the number of frames (at 30fps) before the switch deactivates, or, when inactive, the full amount of time remaining.
+* `obj.default_time` (number) and `obj.timefactor` (integer) - Multiplied together to get the initial value of `obj.timer`.
