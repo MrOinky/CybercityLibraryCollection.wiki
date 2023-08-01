@@ -96,3 +96,21 @@ Using custom callbacks, it is possible to change the object behaviours by modify
 * `obj.numberdisplay` (boolean) - Whether the timer number should be visible. When set to false on init, the number text is not created.
 * `obj.timer` (number) - the number of frames (at 30fps) before the switch deactivates, or, when inactive, the full amount of time remaining.
 * `obj.default_time` (number) and `obj.timefactor` (integer) - Multiplied together to get the initial value of `obj.timer`.
+
+## Using the `trafficarea` event
+The `trafficarea` event is used to mark all the area that is considered "on road" and hence activate certain effects. It should be a rectangle that covers every road tile, like so:
+
+![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/9c23d881-facf-49d7-9e46-0a07c05622c1)
+> (An example of a `trafficarea` event placed inside a map, in the map editor Tiled.)
+
+When the player steps on any part of the trafficarea, the library will trigger default DELTARUNE effects including hiding the player party, and sending noelle into her "cowering" mode if she is a present follower. Then, when the player leaves the region, these effects are reversed.
+
+### Custom Properties:
+* `noelle_clamp_y` (number) - The y-value at which cowering noelle cannot cross, when specified. (this is usually about 8 pixels above the bottom crossing tile for roads that are a direct crossing, or unset for roads where the player has to move up or down to reach the other exit(s).)
+
+### Callback Functions:
+* `onEnterTraffic(obj, follower)` - Called for each follower in the player's party when the player steps into the traffic region. This function may return a value of `true` to stop normal effects on entering traffic from happening here.
+* `onExitTraffic(obj, follower)` - Called for each follower in the player's party when the player steps out of the traffic region.
+
+### Extra Notes:
+Even though the trafficarea defines only one custom property, it is possible to define extra custom ones i.e. for a custom party member with a different effect on the road as all custom properties defined will be stored in the `obj.properties` table for the traffic area, which can then be accessed within its callbacks.
