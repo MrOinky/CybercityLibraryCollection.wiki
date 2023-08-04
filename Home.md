@@ -27,3 +27,6 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 * [Using the `traffic_marker` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_marker-event)
 * [Using the `traffic_light` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_light-event)
 * [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_light-event)
+### [City Lightset Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library)
+* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library#overview)
+* [Using the `city_lightset` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library#using-the-city_lightset-event)
