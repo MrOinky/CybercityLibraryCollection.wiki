@@ -15,11 +15,6 @@
 ## [City Traffic Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library)
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#overview)
 * [Using the `traffic_car_generator` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_car_generator-event)
-
-## [Parallax Windows Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library)
-* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#overview)
-* [Using the `parallax_window` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#using-the-parallax_window-event)
-* [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#library-configuration)
 * [Customising the `traffic_car` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#customising-the-traffic_car-event)
 * [Using the `traffic_switch` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_switch-event)
 * [Using the `trafficarea` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-trafficarea-event)
@@ -27,7 +22,11 @@
 * [Using the `traffic_light` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_light-event)
 * [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Traffic-Library#using-the-traffic_light-event)
 
-
 ## [City Lightset Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library)
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library#overview)
 * [Using the `city_lightset` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library#using-the-city_lightset-event)
+
+## [Parallax Windows Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library)
+* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#overview)
+* [Using the `parallax_window` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#using-the-parallax_window-event)
+* [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#library-configuration)
