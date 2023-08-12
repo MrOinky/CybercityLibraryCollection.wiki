@@ -5,7 +5,7 @@ The Parallax Windows (`city_parallax_windows`) library provides a recreation of 
 ![parallax_windows](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/3202a9b8-5fa5-4a8c-b6e0-0e8ba1398007)
 > (An example of the `parallax_window` object in action inside of Kristal)
 
-## Using the `parallax_window` object
+## Using the `parallax_window` event
 The `parallax_window` event can be used in a Kristal map by placing a point or rectangle object into a map when inside of Tiled, and naming it `parallax_window`. The dimensions of the object do not matter, although for easier visualisation, it may be useful to use an 80x80 rectangle as this is always the size that the window event takes up, starting from the top-left of the object. Note that the event does **NOT** include the window frames - these are seperate sprites that are not provided with the library (you can get these sprites using a tool like UndertaleModTool), any window frame sprites should then be placed on a layer higher than the window object (this can be best accomplished with a Tile Layer and adding the window sprites to an Image Tileset).
 
 ![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/c56adbfd-1038-4acd-8406-40459544ff46)
