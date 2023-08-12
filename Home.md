@@ -30,3 +30,7 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 ### [City Lightset Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library)
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library#overview)
 * [Using the `city_lightset` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Lightset-Library#using-the-city_lightset-event)
+### [Parallax Windows Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library)
+* [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#overview)
+* [Using the `parallax_window` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#using-the-parallax_window-event)
+* [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#library-configuration)
