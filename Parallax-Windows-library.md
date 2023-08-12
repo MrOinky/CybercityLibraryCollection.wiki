@@ -14,9 +14,9 @@ The `parallax_window` event can be used in a Kristal map by placing a point or r
 ### Custom Properties:
 The following properties can be added to `parallax_window` objects in Tiled:
 - `inverted` (boolean) - If true, this inverts the window colors, defaulting to false.
-- `color` (string) - A hexadecimal value, INCLUDING the "#" at the start, that represents a color to override the standard background with, or nil to use the default, defaulting to nil.
+- `color` (string) - A hexadecimal value, excluding the "#" at the start, that represents a color to override the standard background with, or nil to use the default, defaulting to nil.
 
 ## Library Configuration
 Rather than using the `color` property to modify the colors for single events, it is also possible to use the library configuration to change the window colors globally. The config options to use are:
-- `windowBackgroundInverted` (string) - A hexadecimal value, EXCLUDING the "#" at the start, that represents the color of the inverted background, defaulting to `da5aff` (purple)
-- `windowBackground` (table) - A table of numbers that represent 0-1 RGB values for the color of the default window background, defaulting to `[1, 1, 0]` (yellow)
+- `windowBackgroundInverted` (string) - A hexadecimal value, excluding the "#" at the start, that represents the color of the inverted background, defaulting to `da5aff` (purple)
+- `windowBackground` (string) - A hexadecimal value, excluding the "#" at the start, that represents the color of the normal background, defaulting to `ffff00` (yellow) 
