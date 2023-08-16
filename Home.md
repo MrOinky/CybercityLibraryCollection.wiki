@@ -34,3 +34,6 @@ These libraries attempt to be as faithful to their DELTARUNE equivalents as poss
 * [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#overview)
 * [Using the `parallax_window` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#using-the-parallax_window-event)
 * [Library Configuration](https://github.com/MrOinky/CybercityLibraryCollection/wiki/Parallax-Windows-library#library-configuration)
+### [City Carbridges Library](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Carbridges-Library)
+- [Overview](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Carbridges-Library#overview)
+- [Using the `city_carbridges` event](https://github.com/MrOinky/CybercityLibraryCollection/wiki/City-Carbridges-Library#using-the-carbridge-event)
