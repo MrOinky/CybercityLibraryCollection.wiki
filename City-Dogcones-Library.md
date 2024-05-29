@@ -14,6 +14,7 @@ The following properties can be added to `dogconegroup` objects in Tiled:
 * `transition_speed` (integer) - The number of frames that will be spent transitioning between states (at 30fps). Defaults to `20`.
 * `cone_origin` (string) - The side from which the cones will originate. Must be either left or right, defaulting to `left`.
 * `flag` (string) - The name of a flag that is checked on room load to determine the state of the dogcones. Defaults to `nil`, which does not check a flag.
+* `invert_flag` (boolean) - Use to invert the flag check, e.g. if the flag defined in `flag` is `false`, the cones will be active rather than inactive.
 * `default_state` (boolean) - The state that the dogcones will be in the first time they are loaded, if `flag` is not set. Defaults to `false`.
 
 ### Controlling cones within code
