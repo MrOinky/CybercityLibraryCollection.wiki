@@ -1,3 +1,5 @@
+> This guide is from v1.0.0. The current version is v1.1.0, so new features will not be here yet. Check back soon for v1.1.0 documentation! 
+
 # City Traffic Library
 ## Overview
 The City Traffic (`city_traffic`) library provides a faithful recreation of the traffic that must be crossed in the Cyber City in DELTARUNE. In addition to the recreated functionality, the library is designed so as to allow for a lot of extra free-form user customisation in the form of mod/library callback functions. There are a lot of moving parts to setting up a fully-fledged traffic event, but the end product should look something like this in a map editor:
