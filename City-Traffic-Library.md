@@ -1,8 +1,6 @@
-> This guide is from v1.0.0. The current version is v1.1.0, so new features will not be here yet. Check back soon for v1.1.0 documentation! 
-
 # City Traffic Library
 ## Overview
-The City Traffic (`city_traffic`) library provides a faithful recreation of the traffic that must be crossed in the Cyber City in DELTARUNE. In addition to the recreated functionality, the library is designed so as to allow for a lot of extra free-form user customisation in the form of mod/library callback functions. There are a lot of moving parts to setting up a fully-fledged traffic event, but the end product should look something like this in a map editor:
+The City Traffic (`city_traffic`) library provides a faithful recreation of the traffic that must be crossed in the Cyber City in DELTARUNE. In addition to the recreated functionality, the library is designed so as to allow for a lot of extra free-form user customisation in the form of mod/library callback functions, as well as including unused/scrapped DELTARUNE content such as sideways traffic. There are a lot of moving parts to setting up a fully-fledged traffic event, but the end product should look something like this in a map editor:
 
 ![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/ec615c73-a1d0-475e-9b56-dc6b0c57961a)
 > (An example of a fully set up traffic event for the library, viewed inside the Tiled map editor.)
@@ -43,8 +41,9 @@ The `traffic_car_generator` has the following properties available:
 * `prepopulate` (boolean) - If true, cars will be generated on-road when entering the room, defaulting to `true`
 * `walking` (boolean) - Whether cars spawned by the generator are walking, defaulting to `false`
 * `always_walking` (boolean) - Whether cars spawned by this generator will always be walking, defaulting to `false`
+* `walkdir` (string) - The direction cars created by this generator will walk in. Supports "down", as well as the unused "left" and "right" directions from DELTARUNE.
 * `car_sprite` (string) - The sprite to use for cars, starting at `world/events/traffic`. Provided in the library are `traffic_car`, `traffic_car_blue`, and `traffic_car_yellow`. Defaults to `traffic_car`
-> Note: Sprite dimensions not equal to the traffic car are not tested nor are they recommended.
+> Note: Sprite dimensions not equal to the standard traffic car are not recommended. For custom sprite dimensions, you will need to manually alter sprite positioning, as well as the object hitbox and size of the `traffic_car` to fit your sprites.
 * `group` (integer) - The group which this generator is part of. Defaults to `0`
 
 ### Callback Functions:
@@ -64,6 +63,7 @@ The `traffic_car` event is not involved in setting up traffic regions directly a
 * `onTrafficCollision(obj)` - Called when the player collides with this object. **This function may return `true` to stop normal collision behaviour.**
 * `beforeTrafficCarDraw(obj)` - Called before this object draws itself.
 * `onTrafficCarDraw(obj)` - Called when this object has drawn itself.
+* `onTrafficCarDirectionChange(obj, old, new)` - Called when the traffic car changes direction. `old` and `new` are the old and new directions of the car respectively.
 
 ## Using the `traffic_switch` event
 The `traffic_switch` event is the event that provides control to the traffic cars on the road. It can be placed as a point or rectangle, with its topleft being at the topleft of the object. However, for the convenience of placement, using a rectangle is better - the exact dimensions of 40x102 match up to the actual size of the switch, and will make it better to position. Additionally, the switches in DELTARUNE do not have their bases aligned directly with tile and rather are a few (about 2) pixels above the tile. The traffic switch inside of tiled will end up looking something like this:
@@ -87,7 +87,7 @@ The `traffic_switch` event is the event that provides control to the traffic car
 * `onTrafficSwitchInteract(obj)` - Called when interact code is run on this object
 * `beforeTrafficSwitchDraw(obj)` - Called before this object is drawn
 * `onTrafficSwitchDraw(obj)` - Called when this object has been drawn
-* `getTrafficSwitchColor(obj, color) - Should return the color the display of the traffic switch should be. `color` - The current color that will be used for drawing. Returns a value in the form of a string equating to a table in `COLORS` or an `rgb`/`rgba` color value table
+* `getTrafficSwitchColor(obj, color)` - Should return the color the display of the traffic switch should be. `color` - The current color that will be used for drawing. Returns a value in the form of a string equating to a table in `COLORS` or an `rgb`/`rgba` color value table
 * `getTrafficSwitchSymbol(obj)` - Returns the sprite index to use for the traffic switch's lower display. Defaults to the type value + 1. (New sprites can be added in `world/events/traffic`, followed by naming a sprite `trafficswitch_symbol_index`, replacing `index` with a number (values `1` through `3` are taken by the library)
 
 ### Extra Notes:
@@ -137,8 +137,34 @@ The `traffic_light` event is the normal swinging traffic light found over road c
 ![image](https://github.com/MrOinky/CybercityLibraryCollection/assets/61294271/f2ee0605-9966-4696-b382-57f255f268d7)
 > (An example of three `traffic_light` objects placed into a map, viewed in Tiled. They do not lie directly on the tile grid, and their boxes are a different shade indicating they are on a different object layer.)
 
+## Using the `car_turner` event
+The `car_turner` event is a recreation of an unused object from DELTARUNE, `obj_car_turner`. It can change the direction of cars that collide with it. Place it as a rectangle on the map in Tiled and it will rotate cars when their hitbox touches it's own.
+
+### Custom Properties:
+* `walkdir` (string) - The direction cars will turn to face when they hit this turner.
+* `speedadjust` (boolean) - Whether to use a special speed adjusting formula based on player distance when this car is turned. Defaults to `false` (unused mechanic from DELTARUNE)
+
+### Custom Properties - Speedadjust Mechanic
+The "speedadjust" mechanic is an unused part of traffic cars from DELTARUNE that would slow the car down when it is near the player, activated by car turners. This library implements this mechanic with additional customisation, but turns it off on turners by default.
+
+The unimplemented speedadjust mechanic from DELTARUNE would calculate the speed of the car as the highest value between `(distance between player and car)/16` and `10` if the distance was `200` or less, and otherwise set the car speed to `24`. At the maximum distance where the car is slowed down (200 pixels), the car slows to a speed of `12.5` (about half of it's normal speed). These values will be used as the default if speedadjust is enabled on a turner in this library, however turners have variables that can configure each of these values as well:
+* `speedadjust_min` (number) - The minimum value the car can slow down to.
+* `speedadjust_max` (number) - The maximum/standard speed of the car when out of the `speedadjust_proximity` range.
+* `speedadjust_proximity` (number) - The maximum linear distance between the player and the car for the car to start adjusting its speed.
+* `speedadjust_divisor` (number) - The divisor of the distance used to get the car's speed when in speedadjust proximity.
+The formula for speed when the car and player are in proximity of each other in this library is therefore as follows:
+`math.max(chardist/speedadjust_divisor, speedadjust_min)`
+
+## Using the `car_killer` event
+The `car_killer` event destroys cars that touch it. Pretty simple! Place it as a rectangle on the map in Tiled and it will destroy cars when their hitbox touches it's own.
+
+### Custom Properties:
+* `explode` (boolean) - If `true`, cars will explode when hitting this.
+* `explode_quieter` (boolean) - If `explode` and this are both `true`, the explosion noise will be played at a lower volume.
+
 ## Library Configuration
 The City Traffic Library also provides some extra configuration options that can be changed inside of a mod's `mod.json`:
+* `allowInvalidCarDirection` (boolean) - Whether the game will permit directions other than `"down"`, `"left"`, and `"right"` in `setDirection()` without crashing. Defaults to `false`
 * `doNoelleScaredInTraffic` (boolean) - Whether Noelle should attach to the player in fear when crossing traffic, defaulting to `true`
 * `fixPlayerSpinning` (boolean) - Whether to restore a piece of seemingly broken DELTARUNE functionality where the player should spin when hit by a car, based on code present in `obj_traffic_car` in DELTARUNE.
 
